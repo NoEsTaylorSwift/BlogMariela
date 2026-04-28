@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Blog académico sobre quince métodos de análisis de riesgos aplicados a proyectos de software y organizaciones.">
+  <title>Blog | 15 Métodos de Análisis de Riesgos</title>
+
+  <style>
+    :root {
+      --fondo: #f8f4ec;
+      --papel: #fffdf8;
+      --principal: #2f5d50;
+      --principal-oscuro: #173b33;
+      --acento: #c98b3c;
+      --texto: #2b2b2b;
+      --suave: #e6dccb;
+      --gris: #666;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.8;
+    }
+
+    .portada {
+      background: linear-gradient(135deg, var(--principal-oscuro), var(--principal));
+      color: white;
+      padding: 58px 22px 46px;
+      border-bottom: 8px solid var(--acento);
+    }
+
+    .portada-contenido {
+      max-width: 1080px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 13px;
+      border-radius: 50px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    h1 {
+      font-size: 44px;
+      line-height: 1.12;
+      margin: 0 0 14px;
+    }
+
+    .portada p {
+      max-width: 720px;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .caja-portada {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 20px;
+      border-radius: 18px;
+    }
+
+    .caja-portada strong {
+      color: #ffe3b8;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 253, 248, 0.96);
+      border-bottom: 1px solid var(--suave);
+      backdrop-filter: blur(8px);
+    }
+
+    .menu {
+      max-width: 1080px;
+      margin: auto;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .menu a {
+      color: var(--principal-oscuro);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      padding: 7px 12px;
+      border-radius: 20px;
+    }
+
+    .menu a:hover {
+      background: #edf4ef;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 32px auto;
+      padding: 0 18px;
+    }
+
+    section {
+      background: var(--papel);
+      border: 1px solid var(--suave);
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 26px;
+      box-shadow: 0 6px 20px rgba(59, 49, 35, 0.06);
+    }
+
+    h2 {
+      color: var(--principal-oscuro);
+      font-size: 30px;
+      margin: 0 0 16px;
+      line-height: 1.25;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--suave);
+    }
+
+    h3 {
+      color: var(--principal);
+      font-size: 21px;
+      margin: 0 0 8px;
+      line-height: 1.35;
+    }
+
+    p {
+      margin-top: 0;
+      text-align: justify;
+    }
+
+    .datos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 0;
+      list-style: none;
+      margin: 0;
+    }
+
+    .datos li {
+      background: #faf7ef;
+      border: 1px solid var(--suave);
+      border-left: 5px solid var(--acento);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .aviso {
+      background: #f2eadc;
+      border-left: 6px solid var(--acento);
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin: 18px 0;
+    }
+
+    .grid-metodos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .metodo {
+      background: #fffaf0;
+      border: 1px solid var(--suave);
+      border-radius: 15px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .numero {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: var(--principal);
+      color: white;
+      border-radius: 50%;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .ejemplo {
+      margin-top: 12px;
+      background: white;
+      border-left: 4px solid var(--principal);
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 15.5px;
+      color: #3d3d3d;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      font-size: 15.5px;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    th, td {
+      border: 1px solid var(--suave);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--principal-oscuro);
+      color: white;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fbf6eb;
+    }
+
+    .pasos {
+      padding-left: 24px;
+    }
+
+    .pasos li {
+      margin-bottom: 8px;
+    }
+
+    .referencias p {
+      padding-left: 38px;
+      text-indent: -38px;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      text-align: center;
+      color: #4d4d4d;
+      padding: 26px 16px 34px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .portada-contenido,
+      .grid-metodos,
+      .datos {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 35px;
+      }
+
+      section {
+        padding: 23px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="portada">
+    <div class="portada-contenido">
+      <div>
+        <span class="etiqueta">Blog académico</span>
+        <h1>15 Métodos de Análisis de Riesgos</h1>
+        <p>
+          Una guía clara y ordenada para comprender cómo identificar, evaluar y priorizar riesgos dentro de proyectos de software y organizaciones.
+        </p>
+      </div>
+      <aside class="caja-portada">
+        <p><strong>Propósito del blog:</strong> explicar métodos útiles para anticipar amenazas, reducir impactos negativos y apoyar la toma de decisiones.</p>
+      </aside>
+    </div>
+  </header>
+
+  <nav>
+    <div class="menu">
+      <a href="#datos">Datos generales</a>
+      <a href="#introduccion">Introducción</a>
+      <a href="#concepto">Concepto</a>
+      <a href="#metodos">Métodos</a>
+      <a href="#comparacion">Comparación</a>
+      <a href="#ejemplo">Ejemplo</a>
+      <a href="#referencias">Referencias</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <section id="datos">
+      <h2>Datos generales del curso</h2>
+      <ul class="datos">
+        <li><strong>Universidad:</strong> [Mariano Galvez]</li>
+        <li><strong>Facultad:</strong> [Ingenieria En Sistemas]</li>
+        <li><strong>Curso:</strong> [Ingenieria de Software]</li>
+        <li><strong>Docente:</strong> [Carlos Godinez]</li>
+        <li><strong>Estudiante:</strong> [Mariela Esperanza Félix Tomás]</li>
+        <li><strong>Carné:</strong> [0903-22-14248]</li>
+        <li><strong>Tema:</strong> 15 Métodos de Análisis de Riesgos</li>
+        <li><strong>Fecha:</strong> [27-04-2026]</li>
+      </ul>
+    </section>
+
+    <section id="introduccion">
+      <h2>Introducción</h2>
+      <p>
+        Todo proyecto puede enfrentar situaciones inesperadas que afecten sus objetivos. En el desarrollo de software, estas situaciones pueden aparecer por cambios en los requisitos, errores técnicos, falta de comunicación, retrasos, problemas de presupuesto o poca participación de los usuarios. Por ello, analizar los riesgos permite observar el proyecto con anticipación y no únicamente reaccionar cuando el problema ya ocurrió.
+      </p>
+      <p>
+        La gestión de riesgos ayuda a identificar amenazas, valorar su probabilidad e impacto y definir acciones adecuadas para tratarlas. En los proyectos tecnológicos, esta práctica es importante porque mejora la planificación, facilita la toma de decisiones y permite usar mejor los recursos disponibles. Además, ayuda a decidir si un riesgo debe evitarse, mitigarse, transferirse o aceptarse, según su gravedad y las condiciones del proyecto (Material del curso, s. f.-a; Material del curso, s. f.-b).
+      </p>
+      <div class="aviso">
+        <strong>Idea clave:</strong> el análisis de riesgos no elimina todos los problemas, pero permite prepararse mejor para enfrentarlos de forma ordenada y profesional.
+      </div>
+    </section>
+
+    <section id="concepto">
+      <h2>¿Qué es el análisis de riesgos?</h2>
+      <p>
+        El análisis de riesgos es el proceso mediante el cual se estudian los eventos que podrían afectar negativamente un proyecto. Este análisis considera dos elementos principales: la probabilidad de que el riesgo ocurra y el impacto que causaría si llega a materializarse. Con esta información se pueden priorizar los riesgos más importantes y definir planes de acción adecuados.
+      </p>
+      <p>
+        De acuerdo con el National Institute of Standards and Technology, la evaluación de riesgos permite apoyar la toma de decisiones mediante información organizada sobre amenazas, vulnerabilidades, probabilidad e impacto (NIST, 2012). Asimismo, la norma IEC 31010:2019 presenta diferentes técnicas para evaluar riesgos y tomar decisiones en escenarios de incertidumbre (International Electrotechnical Commission, 2019).
+      </p>
+    </section>
+
+    <section id="metodos">
+      <h2>15 métodos de análisis de riesgos</h2>
+      <p>
+        Los métodos de análisis de riesgos pueden ser cualitativos, cuantitativos o preventivos. Los cualitativos se basan en opiniones, experiencia y clasificación de niveles; los cuantitativos usan datos numéricos; y los preventivos ayudan a encontrar causas, fallas o áreas vulnerables antes de que el riesgo se convierta en un problema mayor.
+      </p>
+
+      <div class="grid-metodos">
+
+        <article class="metodo">
+          <span class="numero">1</span>
+          <h3>Lluvia de ideas</h3>
+          <p>Reúne al equipo para proponer posibles riesgos de forma libre. Es útil al inicio del proyecto porque recoge distintas perspectivas.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> detectar riesgos como retrasos, cambios de requisitos o fallas en una API.</div>
+        </article>
+
+        <article class="metodo">
+          <span class="numero">2</span>
+          <h3>Entrevistas</h3>
+          <p>Consiste en conversar con usuarios, clientes, expertos o integrantes del equipo para obtener información directa sobre posibles problemas.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> entrevistar usuarios para saber si están preparados para usar un nuevo sistema.</div>
+        </article>
+
+        <article class="metodo">
+          <span class="numero">3</span>
+          <h3>Juicio de expertos</h3>
+          <p>Utiliza la experiencia de especialistas para identificar o evaluar riesgos técnicos, financieros, legales o de seguridad.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> pedir a un experto en seguridad que revise posibles vulnerabilidades.</div>
+        </article>
+
+        <article class="metodo">
+          <span class="numero">4</span>
+          <h3>Revisión documental</h3>
+          <p>Analiza contratos, cronogramas, presupuestos, requisitos, reportes y documentos previos para encontrar inconsistencias.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> descubrir que no se dejó tiempo suficiente para pruebas de calidad.</div>
+        </article>
+
+        <article class="metodo">
+          <span class="numero">5</span>
+          <h3>Listas de verificación</h3>
+          <p>Emplea listas de riesgos comunes para revisar si aplican al proyecto. Ayuda a no olvidar aspectos importantes.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> revisar riesgos de alcance, presupuesto, equipo, tecnología y comunicación.</div>
+        </article>
+
+        <article class="metodo">
+          <span class="numero">6</span>
+          <h3>Taxonomía de riesgos</h3>
+          <p>Clasifica los riesgos por categorías, como tecnología, equipo de trabajo, planificación, requerimientos, usuarios y entorno organizacional.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> ubicar la alta rotación de personal dentro de la categoría de equipo de trabajo.</div>
+        </article>
+
+        <article class="metodo">
+          <span class="numero">7</span>
+          <h3>Diagrama de Ishikawa</h3>
+          <p>También llamado causa y efecto, permite identificar las causas que pueden generar un problema o riesgo específico.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> analizar por qué podría presentarse baja calidad en un sistema.</div>
+        </article>
+
+        <article class="metodo">
+          <span class="numero">8</span>
+          <h3>Matriz de probabilidad e impacto</h3>
+          <p>Permite priorizar riesgos según qué tan probable es que ocurran y qué tan fuerte sería su efecto en el proyecto.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> atender primero un riesgo de alta probabilidad y alto impacto.</div>
+        </article>
+
+        <article class="metodo">
+          <span class="numero">9</span>
+          <h3>Análisis cualitativo</h3>
+          <p>Evalúa riesgos mediante categorías como bajo, medio y alto. Es práctico cuando no existen suficientes datos numéricos.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> clasificar como alto el riesgo de retraso por falta de tiempo.</div>
+        </article>
+
+        <article class="metodo">
+          <span class="numero">10</span>
+          <h3>Análisis cuantitativo</h3>
+          <p>Asigna valores numéricos a los riesgos para medir consecuencias económicas, tiempos o probabilidades.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> calcular cuánto costaría un retraso de dos semanas.</div>
+        </article>
+
+        <article class="metodo">
+          <span class="numero">11</span>
+          <h3>Análisis de sensibilidad</h3>
+          <p>Identifica qué variables influyen más en los objetivos del proyecto y cuáles requieren mayor control.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> comparar si el costo final depende más del tiempo, licencias o salarios.</div>
+        </article>
+
+        <article class="metodo">
+          <span class="numero">12</span>
+          <h3>Valor monetario esperado</h3>
+          <p>Calcula el resultado económico esperado de un riesgo multiplicando su probabilidad por su impacto.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> 30% de probabilidad por Q10,000 de impacto equivale a Q3,000.</div>
+        </article>
+
+        <article class="metodo">
+          <span class="numero">13</span>
+          <h3>Árbol de decisiones</h3>
+          <p>Representa opciones, escenarios y consecuencias para comparar alternativas antes de tomar una decisión.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> elegir entre desarrollar internamente o contratar un proveedor externo.</div>
+        </article>
+
+        <article class="metodo">
+          <span class="numero">14</span>
+          <h3>Simulación Monte Carlo</h3>
+          <p>Proyecta muchos escenarios posibles para estimar resultados bajo incertidumbre, especialmente en tiempo y costo.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> simular varias duraciones del proyecto para estimar una fecha probable de finalización.</div>
+        </article>
+
+        <article class="metodo">
+          <span class="numero">15</span>
+          <h3>AMFE o FMEA</h3>
+          <p>Identifica posibles fallas, sus causas y consecuencias. Es preventivo porque busca reducir fallos antes de que afecten al usuario.</p>
+          <div class="ejemplo"><strong>Ejemplo:</strong> analizar fallas en inicio de sesión, formularios o conexión con la base de datos.</div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="comparacion">
+      <h2>Resumen comparativo</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Clasificación</th>
+            <th>Métodos</th>
+            <th>¿Para qué sirven?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cualitativos</td>
+            <td>Lluvia de ideas, entrevistas, juicio de expertos, listas de verificación y matriz de probabilidad e impacto.</td>
+            <td>Ayudan a identificar y priorizar riesgos de manera rápida.</td>
+          </tr>
+          <tr>
+            <td>Cuantitativos</td>
+            <td>Análisis cuantitativo, sensibilidad, valor monetario esperado, árbol de decisiones y Monte Carlo.</td>
+            <td>Permiten medir pérdidas, costos, tiempos y probabilidades con datos numéricos.</td>
+          </tr>
+          <tr>
+            <td>Preventivos</td>
+            <td>Taxonomía de riesgos, revisión documental, Ishikawa y AMFE/FMEA.</td>
+            <td>Sirven para encontrar causas, debilidades y posibles fallos antes de que ocurran.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ejemplo">
+      <h2>Ejemplo aplicado</h2>
+      <p>
+        Imagine que una empresa desarrolla una plataforma web para administrar usuarios y generar reportes. Durante la planificación, el equipo detecta riesgos como cambios constantes en los requerimientos, falta de pruebas, retrasos en el cronograma, poca participación de los usuarios y vulnerabilidades de seguridad.
+      </p>
+      <p>
+        Para trabajar estos riesgos, primero se puede aplicar una lluvia de ideas. Luego, con una matriz de probabilidad e impacto, se priorizan los riesgos más graves. Si el problema principal es la falta de claridad en los requerimientos, se realizan entrevistas con usuarios y revisión documental. Si se necesita conocer la causa de una falla, se utiliza Ishikawa. Finalmente, cuando el riesgo tiene impacto económico, pueden emplearse el valor monetario esperado, el árbol de decisiones o la simulación Monte Carlo.
+      </p>
+      <div class="aviso">
+        <strong>Respuesta al riesgo:</strong> los riesgos críticos deben evitarse o mitigarse; los riesgos de bajo impacto pueden aceptarse; y los riesgos que dependen de terceros pueden transferirse mediante acuerdos o contratos claros.
+      </div>
+    </section>
+
+    <section>
+      <h2>Conclusión</h2>
+      <p>
+        Los métodos de análisis de riesgos son herramientas necesarias para mejorar la planificación y el control de los proyectos. Su aplicación permite identificar amenazas, valorar su importancia y preparar acciones antes de que los problemas afecten el cumplimiento de los objetivos.
+      </p>
+      <p>
+        En proyectos de software, estos métodos son especialmente útiles porque ayudan a controlar cambios de alcance, retrasos, errores técnicos, deficiencias de comunicación, falta de recursos y baja participación de los usuarios. Por esta razón, una correcta gestión de riesgos contribuye a desarrollar productos más confiables, organizados y alineados con las necesidades de la organización.
+      </p>
+    </section>
+
+    <section id="referencias" class="referencias">
+      <h2>Referencias</h2>
+      <p>American Society for Quality. (s. f.). <em>What is FMEA? Failure mode &amp; effects analysis</em>. https://asq.org/quality-resources/fmea</p>
+      <p>International Electrotechnical Commission. (2019). <em>IEC 31010:2019: Risk management—Risk assessment techniques</em>. https://www.iso.org/standard/72140.html</p>
+      <p>Material del curso. (s. f.-a). <em>Gestión de riesgos y estrategias comunes de gestión de riesgos en el desarrollo de software</em> [Documento PDF].</p>
+      <p>Material del curso. (s. f.-b). <em>Análisis de riesgos en proyectos software</em> [Documento PDF].</p>
+      <p>National Institute of Standards and Technology. (2012). <em>Guide for conducting risk assessments: Special Publication 800-30 Revision 1</em>. https://csrc.nist.gov/pubs/sp/800/30/r1/final</p>
+      <p>Project Management Institute. (s. f.). <em>Risk management</em>. https://www.pmi.org/learning/library/risk-management-9096</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Blog académico elaborado con fines educativos. Tema: 15 Métodos de Análisis de Riesgos.</p>
+  </footer>
+
+</body>
+</html>
